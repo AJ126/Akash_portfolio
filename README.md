@@ -195,6 +195,8 @@ Backend URL:
 http://127.0.0.1:8000/
 ```
 
+The root route returns a JSON health check: `{"message":"Akash Portfolio Backend is running!","status":"success"}`.
+
 ### 3. Frontend Setup (Angular)
 
 Open another terminal:

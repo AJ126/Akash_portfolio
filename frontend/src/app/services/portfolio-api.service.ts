@@ -17,7 +17,7 @@ export interface ContactResponse {
 @Injectable({ providedIn: 'root' })
 export class PortfolioApiService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://akash-portfolio-alpha-vert.vercel.app';
+  private readonly apiUrl = 'https://akash-portfolio-alpha-vert.vercel.app/api';
 
   getPortfolio(): Observable<PortfolioContent> {
     return this.http.get<PortfolioContent>(`${this.apiUrl}/portfolio/`);

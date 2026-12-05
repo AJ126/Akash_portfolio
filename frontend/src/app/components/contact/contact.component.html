@@ -1,0 +1,55 @@
+<section class="contact-section" id="contact">
+  <div class="contact-inner section-wrap">
+    <div class="section-label"><span>05</span> CONTACT</div>
+    <div class="contact-main">
+      <p class="eyebrow">Have a good one in mind?</p>
+      <h2>Let’s make<br>something matter.</h2>
+      <p class="contact-note">Have a project, opportunity, or just want to say hello? I’d love to hear from you.</p>
+      <div class="contact-methods">
+        <a class="contact-method" [href]="'mailto:' + email">{{ email }} <span aria-hidden="true">↗</span></a>
+        <a class="contact-method" [href]="'tel:' + phone">{{ phone }} <span aria-hidden="true">↗</span></a>
+        <nav class="contact-social-links" aria-label="Social profiles">
+          @for (social of socialLinks; track social.label) {
+            <a [href]="social.url" target="_blank" rel="noopener noreferrer">
+              {{ social.label }} <span aria-hidden="true">↗</span>
+            </a>
+          }
+        </nav>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-row">
+          <label>Name
+            <input formControlName="name" autocomplete="name" required maxlength="100" />
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <small>Please enter your name.</small>
+            }
+          </label>
+          <label>Email
+            <input type="email" formControlName="email" autocomplete="email" required />
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <small>Enter a valid email address.</small>
+            }
+          </label>
+        </div>
+        <label>Subject
+          <input formControlName="subject" required maxlength="150" />
+          @if (form.controls.subject.touched && form.controls.subject.invalid) {
+            <small>Please enter a subject.</small>
+          }
+        </label>
+        <label>Message
+          <textarea formControlName="message" rows="4" required minlength="10" maxlength="5000"></textarea>
+          @if (form.controls.message.touched && form.controls.message.invalid) {
+            <small>Write at least 10 characters (up to 5,000).</small>
+          }
+        </label>
+        @if (feedback()) {
+          <p class="form-feedback" [class.form-error]="hasError()" role="status" aria-live="polite">{{ feedback() }}</p>
+        }
+        <button class="button button-light" type="submit" [disabled]="sending()">
+          {{ sending() ? 'Sending…' : 'Send message' }} <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Visitor inbox</p>
+      <h1>{{ contact_message.subject }}</h1>
+      <p class="muted">Received {{ contact_message.created_at|date:"M j, Y H:i" }}</p>
+    </div>
+    <a class="secondary-button" href="{% url 'dashboard:message_list' %}">Back to messages</a>
+  </div>
+  <article class="panel message-card">
+    <dl>
+      <dt>From</dt><dd>{{ contact_message.name }}</dd>
+      <dt>Email</dt><dd><a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a></dd>
+    </dl>
+    <h2>Message</h2>
+    <p class="message-body">{{ contact_message.message }}</p>
+  </article>
+{% endblock %}

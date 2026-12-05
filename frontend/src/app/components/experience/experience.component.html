@@ -1,0 +1,16 @@
+<section class="content-section section-wrap shaded-section" id="experience">
+  <div class="section-label"><span>04</span> EXPERIENCE</div>
+  <div class="section-main">
+    <p class="eyebrow">The path so far</p>
+    <h2>Growing through<br>good work & good people.</h2>
+    <div class="timeline">
+      <article class="timeline-item" *ngFor="let entry of entries">
+        <div class="timeline-date">{{ entry.period }}</div>
+        <div class="timeline-detail">
+          <h3>{{ entry.role }}</h3><p class="company">{{ entry.company }}</p>
+          <p class="body-copy">{{ entry.description }}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

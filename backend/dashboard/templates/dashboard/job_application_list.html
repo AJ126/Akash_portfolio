@@ -1,0 +1,58 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Career tracking</p>
+      <h1>Job applications</h1>
+      <p class="muted">Track application status, responses, and HR contact details.</p>
+    </div>
+    <a class="button" href="{% url 'dashboard:job_application_create' %}">Add application</a>
+  </div>
+
+  <section class="panel">
+    {% if applications %}
+      <div class="table-wrap">
+        <table class="application-table">
+          <thead>
+            <tr>
+              <th scope="col">Company / Position</th>
+              <th scope="col">Applied</th>
+              <th scope="col">Status</th>
+              <th scope="col">Response</th>
+              <th scope="col">HR contact</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for application in applications %}
+              <tr>
+                <td>
+                  <strong>{{ application.company_name }}</strong>
+                  <span class="table-subtitle">{{ application.job_title }}</span>
+                  {% if application.job_posting_url %}
+                    <a class="table-subtitle" href="{{ application.job_posting_url }}" target="_blank" rel="noopener noreferrer">Job posting</a>
+                  {% endif %}
+                </td>
+                <td>{{ application.applied_date|date:"M j, Y" }}</td>
+                <td>{{ application.get_status_display }}</td>
+                <td>{{ application.response_details|default:"—"|truncatewords:18 }}</td>
+                <td>
+                  {% if application.hr_name %}<strong>{{ application.hr_name }}</strong>{% endif %}
+                  {% if application.hr_email %}<a class="table-subtitle" href="mailto:{{ application.hr_email }}">{{ application.hr_email }}</a>{% endif %}
+                  {% if application.hr_phone %}<a class="table-subtitle" href="tel:{{ application.hr_phone }}">{{ application.hr_phone }}</a>{% endif %}
+                  {% if not application.hr_name and not application.hr_email and not application.hr_phone %}—{% endif %}
+                </td>
+                <td class="actions">
+                  <a href="{% url 'dashboard:job_application_update' application.pk %}">Edit</a>
+                  <a class="danger-link" href="{% url 'dashboard:job_application_delete' application.pk %}">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">No job applications yet. Add one to start tracking your search.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+<section class="content-section section-wrap" id="projects">
+  <div class="section-label"><span>03</span> PROJECTS</div>
+  <div class="section-main">
+    <p class="eyebrow">Selected work</p>
+    <div class="section-heading-row">
+      <h2>Things I’ve<br>helped bring to life.</h2>
+      <span class="project-count">{{ projects.length }} PROJECTS</span>
+    </div>
+    <div class="project-grid">
+      <article class="project-card" *ngFor="let project of projects; let i = index">
+        <div class="project-visual" [class.project-visual-alt]="i % 2 === 1" aria-hidden="true">
+          <span>0{{ i + 1 }}</span><div class="visual-shape"></div><span class="visual-arrow">↗</span>
+        </div>
+        <div class="project-info">
+          <div><h3>{{ project.name }}</h3><p>{{ project.description }}</p></div>
+          <a *ngIf="project.url" class="icon-link" [href]="project.url" target="_blank" rel="noopener noreferrer"
+             [attr.aria-label]="'View ' + project.name + ' (opens in a new tab)'">↗</a>
+        </div>
+        <ul class="tag-list" aria-label="Technologies">
+          <li *ngFor="let tag of project.tags">{{ tag }}</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

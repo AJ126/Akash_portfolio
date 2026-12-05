@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Portfolio content</p>
+      <h1>Projects</h1>
+      <p class="muted">These records are displayed on the public portfolio.</p>
+    </div>
+    <a class="button" href="{% url 'dashboard:project_create' %}">Add project</a>
+  </div>
+
+  <section class="panel">
+    {% if projects %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Project</th><th>Dates</th><th>Technologies</th><th>Featured</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {% for project in projects %}
+              <tr>
+                <td>
+                  <strong>{{ project.name }}</strong>
+                  <span class="table-subtitle">{{ project.description|truncatewords:18 }}</span>
+                </td>
+                <td>{{ project.start_date|date:"M Y"|default:"—" }} – {{ project.end_date|date:"M Y"|default:"—" }}</td>
+                <td>{{ project.technologies|join:", " }}</td>
+                <td>{% if project.featured %}Yes{% else %}No{% endif %}</td>
+                <td class="actions">
+                  <a href="{% url 'dashboard:project_update' project.pk %}">Edit</a>
+                  <a class="danger-link" href="{% url 'dashboard:project_delete' project.pk %}">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">No projects yet. Add your first project to get started.</p>
+    {% endif %}
+  </section>
+{% endblock %}

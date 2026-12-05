@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title|default:"Dashboard" }} | Akash Portfolio</title>
+    <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <a class="brand" href="{% url 'dashboard:home' %}">AJ. <span>Dashboard</span></a>
+      <nav aria-label="Dashboard navigation">
+        <a href="{% url 'dashboard:home' %}">Overview</a>
+        <a href="{% url 'dashboard:project_list' %}">Projects</a>
+        <a href="{% url 'dashboard:job_application_list' %}">Applications</a>
+        <a href="{% url 'dashboard:message_list' %}">Messages</a>
+        <a href="{% url 'dashboard:gmail_home' %}">Gmail</a>
+        <a href="/admin/">Django admin</a>
+      </nav>
+      <div class="account">
+        <span>{{ request.user.get_username }}</span>
+        <form method="post" action="{% url 'dashboard:sign_out' %}">
+          {% csrf_token %}
+          <button type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="dashboard-main">
+      {% if messages %}
+        {% for message in messages %}
+          <p class="notice">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Gmail · {{ gmail_account }}</p>
+      <h1>{{ email.subject }}</h1>
+      <p class="muted">{{ email.date }}</p>
+    </div>
+    <div class="gmail-page-actions">
+      {% if email.reply_url %}
+        <a class="button" href="{{ email.reply_url }}">Reply</a>
+      {% endif %}
+      <a class="secondary-button" href="{{ email.back_url }}">Back to {{ email.back_folder }}</a>
+    </div>
+  </div>
+  <article class="panel gmail-email-detail">
+    <dl class="gmail-email-headers">
+      <dt>From</dt><dd>{{ email.sender }}</dd>
+      <dt>To</dt><dd>{{ email.recipient }}</dd>
+    </dl>
+    <h2>Message</h2>
+    <pre class="gmail-email-body">{{ email.body }}</pre>
+  </article>
+{% endblock %}

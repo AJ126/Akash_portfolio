@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Gmail · {{ gmail_account }}</p>
+      <h1>Compose email</h1>
+    </div>
+    <a class="secondary-button" href="{% url 'dashboard:gmail_inbox' %}">Cancel</a>
+  </div>
+  <section class="panel form-panel">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button class="button" type="submit">Send email</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

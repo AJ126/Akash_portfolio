@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+.site-footer {
+  min-height: 80px;
+  width: min(1120px, calc(100% - 64px));
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #748077;
+  font: 10px 'DM Mono', monospace;
+}
+
+.footer-links {
+  display: flex;
+  gap: 22px;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #658e25;
+}
+
+.loading,
+.load-error {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.load-error {
+  min-height: 65vh;
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    width: min(100% - 40px, 600px);
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+}

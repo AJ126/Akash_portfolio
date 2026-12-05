@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Career tracking</p>
+      <h1>Delete job application</h1>
+    </div>
+  </div>
+  <section class="panel form-panel">
+    <p>Delete the application to <strong>{{ application.company_name }}</strong> for <strong>{{ application.job_title }}</strong>?</p>
+    <form method="post" action="{% url 'dashboard:job_application_delete' application.pk %}">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button class="button danger-button" type="submit">Delete application</button>
+        <a class="secondary-button" href="{% url 'dashboard:job_application_list' %}">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Visitor inbox</p>
+      <h1>Contact messages</h1>
+      <p class="muted">Messages submitted through the public contact form.</p>
+    </div>
+  </div>
+  <section class="panel">
+    {% if contact_messages %}
+      <div class="message-search">
+        <label for="message-search">Search messages</label>
+        <input
+          id="message-search"
+          type="search"
+          placeholder="Search by name, email, subject, or date"
+          autocomplete="off"
+        >
+      </div>
+      <div class="table-wrap">
+        <table class="message-table inbox-message-table">
+          <thead>
+            <tr>
+              <th scope="col">Received</th>
+              <th scope="col">From</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Email</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for contact_message in contact_messages %}
+              <tr data-message-search-date="{{ contact_message.created_at|date:'Y-m-d' }}">
+                <td>{{ contact_message.created_at|date:"M j, Y H:i" }}</td>
+                <td>{{ contact_message.name }}</td>
+                <td><a href="{% url 'dashboard:message_detail' contact_message.pk %}">{{ contact_message.subject }}</a></td>
+                <td><a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a></td>
+                <td>
+                  <button
+                    class="message-view-button"
+                    type="button"
+                    title="View message"
+                    data-message-name="{{ contact_message.name }}"
+                    data-message-subject="{{ contact_message.subject }}"
+                    data-message-email="{{ contact_message.email }}"
+                    data-message-content="{{ contact_message.message }}"
+                    aria-label="View message from {{ contact_message.name }}"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                      <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8"/>
+                      <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="message-search-no-results" role="status" hidden>
+        No messages match your search.
+      </p>
+    {% else %}
+      <p class="empty-state">Your inbox is empty. New form submissions will appear here.</p>
+    {% endif %}
+  </section>
+
+  {% if contact_messages %}
+    <dialog class="message-dialog" id="message-dialog" aria-labelledby="message-dialog-title">
+      <div class="message-dialog-header">
+        <h2 id="message-dialog-title">Message details</h2>
+        <button class="message-dialog-close" type="button" aria-label="Close message details">×</button>
+      </div>
+      <div class="message-dialog-content">
+        <dl class="message-meta">
+          <dt>From</dt><dd id="dialog-message-name"></dd>
+          <dt>Subject</dt><dd id="dialog-message-subject"></dd>
+          <dt>Email</dt><dd id="dialog-message-email"></dd>
+        </dl>
+        <h3>Message</h3>
+        <p class="message-body" id="dialog-message-content"></p>
+      </div>
+    </dialog>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'dashboard/dashboard.js' %}" defer></script>
+{% endblock %}

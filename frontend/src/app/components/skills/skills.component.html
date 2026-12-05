@@ -1,0 +1,13 @@
+<section class="content-section section-wrap shaded-section" id="skills">
+  <div class="section-label"><span>02</span> SKILLS</div>
+  <div class="section-main">
+    <p class="eyebrow">What I work with</p>
+    <h2>Tools for turning<br>ideas into impact.</h2>
+    <div class="skill-grid">
+      <article class="skill-card" *ngFor="let group of groups">
+        <h3>{{ group.name }}</h3>
+        <ul><li *ngFor="let item of group.items">{{ item }}</li></ul>
+      </article>
+    </div>
+  </div>
+</section>

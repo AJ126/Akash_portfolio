@@ -1,0 +1,30 @@
+@if (content(); as portfolio) {
+  <app-hero [profile]="portfolio.profile" />
+  <main>
+    <app-about [about]="portfolio.about" />
+    <app-skills [groups]="portfolio.skills" />
+    <app-projects [projects]="portfolio.projects" />
+    <app-experience [entries]="portfolio.experience" />
+    <app-contact
+      [email]="portfolio.profile.email"
+      [phone]="portfolio.profile.phone"
+      [socialLinks]="portfolio.profile.social_links"
+    />
+  </main>
+  <footer class="site-footer">
+    <span>© {{ currentYear }} {{ portfolio.profile.name }}</span>
+    <nav class="footer-links" aria-label="Social links">
+      @for (social of portfolio.profile.social_links; track social.label) {
+        <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.label }} ↗</a>
+      }
+      <a href="#home">Back to top ↑</a>
+    </nav>
+  </footer>
+} @else if (errorMessage()) {
+  <main class="load-error" role="alert">
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-dark" type="button" (click)="loadPortfolio()">Try again</button>
+  </main>
+} @else {
+  <main class="loading" role="status">Loading portfolio…</main>
+}

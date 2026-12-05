@@ -1,0 +1,8 @@
+<section class="content-section section-wrap" id="about">
+  <div class="section-label"><span>01</span> ABOUT</div>
+  <div class="about-content">
+    <p class="eyebrow">{{ about.eyebrow }}</p>
+    <h2>{{ about.heading }}</h2>
+    <p class="body-copy" *ngFor="let paragraph of about.paragraphs">{{ paragraph }}</p>
+  </div>
+</section>

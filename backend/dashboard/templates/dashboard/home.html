@@ -1,0 +1,117 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Portfolio management</p>
+      <h1>Dashboard</h1>
+      <p class="muted">Manage portfolio projects, job applications, and visitor messages.</p>
+    </div>
+    <a class="button" href="{% url 'dashboard:project_create' %}">Add project</a>
+  </div>
+
+  <section class="stats" aria-label="Portfolio totals">
+    <article class="stat-card">
+      <span class="stat-value">{{ project_count }}</span>
+      <span class="stat-label">Projects</span>
+    </article>
+    <article class="stat-card">
+      <span class="stat-value">{{ message_count }}</span>
+      <span class="stat-label">Contact messages</span>
+    </article>
+    <article class="stat-card">
+      <span class="stat-value">{{ application_count }}</span>
+      <span class="stat-label">Job applications</span>
+    </article>
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Recent projects</h2>
+        <a href="{% url 'dashboard:project_list' %}">View all</a>
+      </div>
+      {% if recent_projects %}
+        <ul class="activity-list">
+          {% for project in recent_projects %}
+            <li>
+              <a href="{% url 'dashboard:project_update' project.pk %}">{{ project.name }}</a>
+              <span>{% if project.featured %}Featured{% else %}Project{% endif %}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">No projects yet. Add your first project to get started.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Job applications</h2>
+        <a href="{% url 'dashboard:job_application_list' %}">Manage all</a>
+      </div>
+      {% if recent_applications %}
+        <div class="table-wrap">
+          <table class="application-overview-table">
+            <thead>
+              <tr>
+                <th scope="col">Company / Position</th>
+                <th scope="col">Applied</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for application in recent_applications %}
+                <tr>
+                  <td>
+                    <a href="{% url 'dashboard:job_application_update' application.pk %}"><strong>{{ application.company_name }}</strong></a>
+                    <span class="table-subtitle">{{ application.job_title }}</span>
+                  </td>
+                  <td>{{ application.applied_date|date:"M j, Y" }}</td>
+                  <td><span class="application-status">{{ application.get_status_display }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-state">No job applications yet.</p>
+      {% endif %}
+      <p class="application-add-link">
+        <a href="{% url 'dashboard:job_application_create' %}">Add job application</a>
+      </p>
+    </section>
+
+    <section class="panel message-panel">
+      <div class="panel-heading">
+        <h2>Recent messages</h2>
+        <a href="{% url 'dashboard:message_list' %}">View inbox</a>
+      </div>
+      {% if recent_messages %}
+        <div class="message-feed" aria-label="Recent contact messages">
+          <div class="table-wrap">
+            <table class="message-table">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Email ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for contact_message in recent_messages %}
+                  <tr>
+                    <td><strong>{{ contact_message.name }}</strong></td>
+                    <td>{{ contact_message.subject }}</td>
+                    <td><a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% else %}
+        <p class="empty-state">No contact messages yet.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

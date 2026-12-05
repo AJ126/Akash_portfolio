@@ -1,0 +1,53 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Gmail · {{ gmail_account }}</p>
+      <h1>{{ folder }}</h1>
+      <p class="muted">Showing up to 25 messages per page.</p>
+    </div>
+    <a class="button" href="{% url 'dashboard:gmail_compose' %}">Compose email</a>
+  </div>
+
+  <div class="gmail-tabs" aria-label="Gmail folders">
+    <a class="{% if folder == 'Inbox' %}active{% endif %}" href="{% url 'dashboard:gmail_inbox' %}">Inbox</a>
+    <a class="{% if folder == 'Sent' %}active{% endif %}" href="{% url 'dashboard:gmail_sent' %}">Sent</a>
+  </div>
+
+  <section class="panel">
+    {% if emails %}
+      <div class="table-wrap">
+        <table class="gmail-message-table">
+          <thead>
+            <tr>
+              <th scope="col">{% if folder == "Inbox" %}From{% else %}To{% endif %}</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Date</th>
+              <th scope="col">Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for email in emails %}
+              <tr>
+                <td>{{ email.sender|default:"(Unknown)" }}</td>
+                <td><a href="{% url 'dashboard:gmail_message_detail' email.id %}">{{ email.subject }}</a></td>
+                <td>{{ email.date|default:"—" }}</td>
+                <td>{{ email.snippet|default:""|truncatewords:18 }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">No messages found in {{ folder }}.</p>
+    {% endif %}
+    {% if next_page_url %}
+      <p class="gmail-pagination"><a class="secondary-button" href="{{ next_page_url }}">Next page</a></p>
+    {% endif %}
+  </section>
+
+  <form class="gmail-disconnect-form" method="post" action="{% url 'dashboard:gmail_disconnect' %}">
+    {% csrf_token %}
+    <button class="secondary-button" type="submit">Disconnect Gmail</button>
+  </form>
+{% endblock %}
